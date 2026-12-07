@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-emerald-700);
+  color: white;
+}
+
+@utility btn-secondary {
+  background: white;
+  border: 1px solid var(--color-slate-300);
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-slate-300);
+  background: white;
+  padding: 0.5rem 0.875rem;
+  font-size: 1rem;
+}
+
+@utility card {
+  background: white;
+  border: 1px solid var(--color-slate-200);
+  border-radius: 1rem;
+  padding: 1rem;
+}

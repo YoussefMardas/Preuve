@@ -38,10 +38,10 @@ export default async function AdminPage() {
             <section className="card overflow-x-auto">
               <h2 className="mb-2 font-semibold">Preuves par préparateur</h2>
               <table className="w-full text-sm">
-                <thead className="text-left text-muted"><tr><th>Préparateur</th><th>Semaine</th><th>Total</th></tr></thead>
+                <thead className="text-left text-slate-500"><tr><th>Préparateur</th><th>Semaine</th><th>Total</th></tr></thead>
                 <tbody>
                   {stats.per_preparer.map((p) => (
-                    <tr key={p.id} className="border-t border-line">
+                    <tr key={p.id} className="border-t border-slate-100">
                       <td className="py-2"><Link className="underline" href={`/orders?preparer=${p.id}`}>{p.full_name}</Link></td>
                       <td>{p.week}</td>
                       <td>{p.total}</td>

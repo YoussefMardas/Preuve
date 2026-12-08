@@ -62,7 +62,7 @@ export function UserManager({ users, currentId }: { users: Profile[]; currentId:
               {u.full_name || "(sans nom)"}
               {!u.is_active && <span className="ml-2 text-sm text-red-700">Désactivé</span>}
             </p>
-            <p className="text-sm text-muted">{u.role === "admin" ? "Administrateur" : "Préparateur"}</p>
+            <p className="text-sm text-slate-500">{u.role === "admin" ? "Administrateur" : "Préparateur"}</p>
             <div className="flex flex-wrap gap-2">
               {u.id !== currentId && (
                 <>

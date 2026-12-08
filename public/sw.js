@@ -1,5 +1,5 @@
 // Aucune donnée privée en cache : seulement une page "hors connexion".
-const CACHE = "offline-v2";
+const CACHE = "offline-v1";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.add("/offline.html")));

@@ -72,7 +72,7 @@ export function PhotoCamera({ onPhoto }: { onPhoto: (photo: Blob) => void }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <video ref={videoRef} onPlaying={() => setReady(true)} className="w-full rounded-2xl bg-black" playsInline muted />
+      <video ref={videoRef} onPlaying={() => setReady(true)} className="w-full rounded-3xl bg-black" playsInline muted />
       <button className="btn btn-primary min-h-20 text-xl" onClick={shoot} disabled={!ready}>Prendre la photo</button>
     </div>
   );

@@ -17,16 +17,19 @@ export function Header({ profile }: { profile: Profile }) {
           ["/orders", "Mes commandes"],
         ];
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-        <p className="truncate font-semibold">{profile.full_name}</p>
+    <header className="rounded-b-3xl bg-brand">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 pt-4 pb-3">
+        <div className="min-w-0">
+          <p className="text-sm">Bonjour,</p>
+          <p className="truncate text-xl font-extrabold">{profile.full_name}</p>
+        </div>
         <form action={signOut}>
-          <button className="text-sm font-medium text-slate-600 underline">Déconnexion</button>
+          <button className="rounded-full bg-white px-4 py-2 text-sm font-bold">Déconnexion</button>
         </form>
       </div>
-      <nav className="mx-auto flex max-w-5xl gap-4 overflow-x-auto px-4 pb-2 text-sm">
+      <nav className="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 pb-4 text-sm font-semibold">
         {links.map(([href, label]) => (
-          <Link key={href} href={href} className="whitespace-nowrap py-1 text-emerald-800">{label}</Link>
+          <Link key={href} href={href} className="whitespace-nowrap rounded-full bg-white/60 px-4 py-2">{label}</Link>
         ))}
       </nav>
     </header>

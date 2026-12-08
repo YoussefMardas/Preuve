@@ -36,7 +36,7 @@ export function ReplaceProofForm({ orderId }: { orderId: string }) {
     <details className="card">
       <summary className="cursor-pointer font-semibold">Correction exceptionnelle</summary>
       <form onSubmit={submit} className="mt-3 flex flex-col gap-3">
-        <p className="text-sm text-slate-500">L'ancienne photo est conservée et l'action est journalisée.</p>
+        <p className="text-sm text-muted">L'ancienne photo est conservée et l'action est journalisée.</p>
         <input className="field" name="orderCode" placeholder="Nouveau code (facultatif)" />
         <label className="text-sm">Nouvelle photo (facultatif)<input className="field" type="file" name="photo" accept="image/*" /></label>
         <textarea className="field" name="reason" placeholder="Motif (obligatoire)" required minLength={5} />

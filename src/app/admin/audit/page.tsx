@@ -29,10 +29,10 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
               <strong>{log.action.replaceAll("_", " ")}</strong> · {log.profiles?.full_name} · {formatDate(log.created_at)} {formatTime(log.created_at)}
             </p>
             {log.order_id && <Link className="underline" href={`/orders/${log.order_id}`}>Voir la commande</Link>}
-            <pre className="overflow-x-auto text-xs text-slate-500">{JSON.stringify(log.details)}</pre>
+            <pre className="overflow-x-auto text-xs text-muted">{JSON.stringify(log.details)}</pre>
           </div>
         ))}
-        {!logs.length && <p className="card text-slate-500">Aucune action.</p>}
+        {!logs.length && <p className="card text-muted">Aucune action.</p>}
         <div className="flex justify-between">
           {page > 1 ? <Link className="btn btn-secondary" href={`?page=${page - 1}`}>Précédent</Link> : <span />}
           {page * PAGE_SIZE < (count ?? 0) && <Link className="btn btn-secondary" href={`?page=${page + 1}`}>Suivant</Link>}

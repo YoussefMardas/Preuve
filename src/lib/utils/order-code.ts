@@ -7,9 +7,9 @@ export function normalizeOrderCode(raw: string): string {
 
 /** Renvoie un message d'erreur, ou null si le code (normalisé) est acceptable. */
 export function orderCodeError(code: string): string | null {
-  if (!code) return "Saisissez le code de la commande.";
+  if (!code) return "Code illisible. Scannez à nouveau.";
   if (code.length < MIN_CODE_LENGTH)
-    return `Code trop court (${MIN_CODE_LENGTH} caractères minimum). Utilisez le code complet de la commande.`;
+    return `Code trop court (${MIN_CODE_LENGTH} caractères minimum). Scannez le code complet de la commande.`;
   if (code.length > MAX_CODE_LENGTH) return "Code trop long.";
   if (!/^[A-Z0-9#_./-]+$/.test(code)) return "Ce code contient des caractères non reconnus.";
   return null;

@@ -33,14 +33,14 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
       <Header profile={profile} />
       <main className="mx-auto flex max-w-2xl flex-col gap-4 p-4">
         <dl className="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-          <dt className="text-slate-500">Code</dt><dd className="break-all font-mono font-bold">{order.order_code}</dd>
-          <dt className="text-slate-500">Préparateur</dt><dd>{order.profiles?.full_name}</dd>
-          <dt className="text-slate-500">Date</dt><dd>{formatDate(order.created_at)}</dd>
-          <dt className="text-slate-500">Heure</dt><dd>{formatTime(order.created_at)}</dd>
-          <dt className="text-slate-500">Statut</dt><dd>{order.status === "corrigee" ? "Corrigée" : "Enregistrée"}</dd>
-          <dt className="text-slate-500">Identifiant</dt><dd className="break-all text-xs">{order.id}</dd>
+          <dt className="text-muted">Code</dt><dd className="break-all font-mono font-bold">{order.order_code}</dd>
+          <dt className="text-muted">Préparateur</dt><dd>{order.profiles?.full_name}</dd>
+          <dt className="text-muted">Date</dt><dd>{formatDate(order.created_at)}</dd>
+          <dt className="text-muted">Heure</dt><dd>{formatTime(order.created_at)}</dd>
+          <dt className="text-muted">Statut</dt><dd>{order.status === "corrigee" ? "Corrigée" : "Enregistrée"}</dd>
+          <dt className="text-muted">Identifiant</dt><dd className="break-all text-xs">{order.id}</dd>
         </dl>
-        <img src={photoUrl} alt={`Preuve de la commande ${order.order_code}`} className="w-full rounded-2xl bg-slate-200" />
+        <img src={photoUrl} alt={`Preuve de la commande ${order.order_code}`} className="w-full rounded-3xl bg-line" />
         <a href={`/api/orders/${order.id}/photo?download=1`} className="btn btn-primary">Télécharger la photo</a>
 
         {isAdmin && revisions.length > 0 && (

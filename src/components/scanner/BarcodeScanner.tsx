@@ -23,11 +23,14 @@ export function BarcodeScanner({ onDetected }: { onDetected: (text: string) => v
   callback.current = onDetected;
   const [error, setError] = useState("");
   const [slow, setSlow] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let controls: IScannerControls | undefined;
     let stopped = false;
     let found = false;
+    setError("");
+    setSlow(false);
     const timer = setTimeout(() => setSlow(true), 12000);
     const hints = new Map<DecodeHintType, unknown>([
       [DecodeHintType.POSSIBLE_FORMATS, FORMATS],
@@ -57,17 +60,23 @@ export function BarcodeScanner({ onDetected }: { onDetected: (text: string) => v
       clearTimeout(timer);
       controls?.stop();
     };
-  }, []);
+  }, [attempt]);
 
-  if (error) return <p role="alert" className="card text-red-700">{error}</p>;
+  if (error)
+    return (
+      <div role="alert" className="card flex flex-col gap-3">
+        <p className="text-red-700">{error}</p>
+        <button className="btn btn-primary" onClick={() => setAttempt((n) => n + 1)}>Réessayer la caméra</button>
+      </div>
+    );
   return (
     <div>
-      <div className="relative overflow-hidden rounded-2xl bg-black">
+      <div className="relative overflow-hidden rounded-3xl bg-black">
         <video ref={videoRef} className="aspect-[3/4] w-full object-cover" playsInline muted />
-        <div className="pointer-events-none absolute inset-x-8 top-1/4 bottom-1/4 rounded-xl border-4 border-white/80" />
+        <div className="pointer-events-none absolute inset-x-8 top-1/4 bottom-1/4 rounded-3xl border-4 border-brand" />
       </div>
-      <p className="mt-2 text-center text-sm text-slate-600">
-        {slow ? "Code impossible à lire ? Nettoyez l'objectif ou saisissez-le ci-dessous." : "Placez le code dans le cadre."}
+      <p className="mt-2 text-center text-sm text-muted">
+        {slow ? "Code impossible à lire ? Nettoyez l'objectif rapprochez-vous et évitez les reflets." : "Placez le code dans le cadre."}
       </p>
     </div>
   );

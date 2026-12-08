@@ -42,8 +42,8 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
       <main className="mx-auto flex max-w-5xl flex-col gap-4 p-4">
         <form className="card grid gap-2 sm:grid-cols-5">
           <input className="field sm:col-span-2" name="q" defaultValue={params.q} placeholder="Code de commande" />
-          <label className="text-xs text-slate-500">Du<input className="field" type="date" name="from" defaultValue={params.from} /></label>
-          <label className="text-xs text-slate-500">Au<input className="field" type="date" name="to" defaultValue={params.to} /></label>
+          <label className="text-xs text-muted">Du<input className="field" type="date" name="from" defaultValue={params.from} /></label>
+          <label className="text-xs text-muted">Au<input className="field" type="date" name="to" defaultValue={params.to} /></label>
           {isAdmin && (
             <select className="field" name="preparer" defaultValue={params.preparer ?? ""}>
               <option value="">Tous les préparateurs</option>
@@ -53,7 +53,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
           <button className="btn btn-primary sm:col-span-4">Rechercher</button>
           <Link href="/orders" className="btn btn-secondary">Effacer</Link>
         </form>
-        <p className="text-sm text-slate-500">{total} commande(s)</p>
+        <p className="text-sm text-muted">{total} commande(s)</p>
         <OrderList orders={orders} error={error} />
         <div className="flex items-center justify-between">
           {page > 1 ? <Link href={link(page - 1)} className="btn btn-secondary">Précédent</Link> : <span />}
